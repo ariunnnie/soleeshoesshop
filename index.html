@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SOLEE — Магазин обуви</title>
+<style>
+  :root{
+    --bg:#f3f5f6;
+    --card:#ffffff;
+    --muted:#8a8f95;
+    --accent:#111;
+    --accent-2:#2b2f33;
+    --radius:12px;
+    --shadow: 0 8px 30px rgba(15,20,25,0.06);
+    --container:1200px;
+    --gap:24px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:system-ui,-apple-system,"Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background:var(--bg);
+    color:#111;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  
+  .topbar{
+    background:#f7f8f9;
+    border-bottom:1px solid #e6e9eb;
+    padding:12px 20px;
+  }
+  .wrap{
+    width:95%;
+    max-width:var(--container);
+    margin:0 auto;
+  }
+  .brand-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:14px 0;
+  }
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .logo .mark{
+    width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,#111,#333);
+    display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:18px;
+  }
+  .brand-title{font-size:20px;letter-spacing:2px;font-weight:600}
+  .search{
+    flex:1;margin-left:24px;max-width:540px;
+  }
+  .search input{
+    width:100%;padding:10px 14px;border-radius:999px;border:1px solid #e2e6e8;background:white;
+  }
+  .menu{
+    display:flex;gap:18px;align-items:center;font-size:14px;color:var(--muted);
+  }
+  .menu a{color:var(--muted);text-decoration:none}
+  .menu a:hover{color:#000}
+
+ 
+  .hero{
+    background:linear-gradient(180deg, #eef2f3 0%, #ffffff 60%);
+    padding:36px 0 60px;
+  }
+  .hero-wrap{
+    width:95%;max-width:var(--container);margin:0 auto;display:flex;gap:28px;align-items:flex-start;
+    padding:22px;
+  }
+  .left{
+    flex:1.1;
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:22px;
+    box-shadow:var(--shadow);
+  }
+  .right{
+    flex:0.9;
+    background:transparent;
+  }
+
+  
+  .big-media{
+    display:flex;gap:18px;align-items:flex-start;
+  }
+  .main-photo{
+    width:420px;height:360px;border-radius:10px;overflow:hidden;background:#f2f3f5;border:1px solid #eef0f2;
+  }
+  .main-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumbs{display:flex;flex-direction:column;gap:12px}
+  .thumbs img{width:72px;height:64px;object-fit:cover;border-radius:8px;border:1px solid #e7eaec;cursor:pointer}
+
+  .product-info{
+    padding:10px 6px;
+  }
+  .product-info h1{font-size:28px;margin:6px 0 4px}
+  .muted{color:var(--muted);font-size:14px}
+  .price-row{display:flex;align-items:center;gap:22px;margin:14px 0}
+  .price{font-size:28px;font-weight:700}
+  .rating{display:flex;align-items:center;gap:8px;color:#f5b301}
+
+  .options{
+    display:flex;gap:12px;align-items:center;margin-top:12px;
+  }
+  .select, .qty, .buy{
+    background:white;border:1px solid #e2e6e8;padding:10px;border-radius:8px;
+  }
+  .buy{
+    background:var(--accent);color:white;border:none;padding:12px 18px;cursor:pointer;border-radius:10px;
+  }
+  .buy:hover{opacity:0.95}
+
+  
+  .section{
+    padding:48px 0;
+  }
+  .section h2{margin:0 0 18px;text-align:left}
+  .grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;
+  }
+  .card{
+    background:var(--card);border-radius:12px;padding:12px;box-shadow:0 6px 18px rgba(20,25,30,0.04);
+    transition: transform .28s ease, box-shadow .28s ease;
+  }
+  .card:hover{transform:translateY(-8px);box-shadow:0 14px 40px rgba(20,25,30,0.08)}
+  .card .img{height:160px;border-radius:10px;overflow:hidden;background:#f5f6f7}
+  .card img{width:100%;height:100%;object-fit:cover}
+  .card h3{font-size:16px;margin:10px 0 6px}
+  .card .p-meta{display:flex;justify-content:space-between;align-items:center}
+  .star{color:#f5b301}
+
+ 
+  .table-wrap{background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--shadow)}
+  table{width:100%;border-collapse:collapse}
+  th,td{padding:12px;border-bottom:1px solid #eef0f2;text-align:left}
+  th{color:var(--muted);font-weight:600}
+
+ 
+  .form-wrap{background:var(--card);padding:18px;border-radius:12px}
+  .form-row{display:flex;gap:12px}
+  input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid #e3e6e8}
+  textarea{resize:vertical}
+
+  
+  .reviews{display:flex;gap:12px;flex-direction:column}
+  .rev{background:#fff;padding:14px;border-radius:10px;border:1px solid #eef0f2}
+  .rev .who{font-weight:600;color:#222}
+
+  
+  footer{padding:40px 0;background:#111;color:#fff;margin-top:40px}
+  footer a{color:#ddd;text-decoration:none}
+  .social{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:10px}
+  .social a{background:#1a1a1a;padding:8px;border-radius:8px;color:#fff}
+
+ /
+  .product-frame{
+    margin-top:20px;
+    background:var(--card);border-radius:12px;padding:0;overflow:hidden;box-shadow:var(--shadow);
+  }
+  iframe.detail-frame{width:100%;height:640px;border:0;display:block}
+
+ 
+  @media (max-width:980px){
+    .hero-wrap{flex-direction:column;padding:18px}
+    .main-photo{width:100%;height:420px}
+    .thumbs{flex-direction:row}
+    .thumbs img{width:64px;height:64px}
+    .right{order:2}
+  }
+  @media (max-width:520px){
+    .brand-row{flex-direction:column;align-items:flex-start}
+    .menu{display:none}
+  }
+  
+  
+
+.main-photo img {
+  animation: breathe 6s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+.main-photo img {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: appear 1.2s ease-out forwards;
+}
+
+@keyframes appear {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.main-photo img {
+  transition: transform .6s ease;
+}
+
+.main-photo:hover img {
+  transform: scale(1.06) rotate(-1deg);
+
+}
+#mainPhoto img {
+    animation: comboAnim 6s ease-in-out infinite;
+    transform-origin: center;
+}
+
+@keyframes comboAnim {
+    0% {
+        transform: scale(1) translateY(0px) rotate(0deg);
+    }
+    25% {
+        transform: scale(1.02) translateY(-6px) rotate(-1deg);
+    }
+    50% {
+        transform: scale(1.03) translateY(0px) rotate(0.5deg);
+    }
+    75% {
+        transform: scale(1.02) translateY(-8px) rotate(-1deg);
+    }
+    100% {
+        transform: scale(1) translateY(0px) rotate(0deg);
+    }
+}
+
+
+#mainPhoto img {
+    animation: comboAnim 6s ease-in-out infinite;
+}
+@keyframes comboAnim { ... }
+/* ... қазіргі код соңына ... */
+
+#mainPhoto img {
+    animation: comboAnim 6s ease-in-out infinite;
+}
+@keyframes comboAnim { ... }
+
+/* ========== ЛОГОТИП АНИМАЦИЯЛАРЫ ========== */
+/* Мына кодты жоғарыдағы @keyframes comboAnim соңына қосыңыз */
+
+.logo .mark {
+    animation: pulse 2s infinite, rotate 15s infinite linear;
+    cursor: pointer;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes letterJump {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.logo-letter {
+    display: inline-block;
+    animation: letterJump 1.5s infinite;
+}
+
+.logo-letter:nth-child(1) { animation-delay: 0.1s; }
+.logo-letter:nth-child(2) { animation-delay: 0.2s; }
+.logo-letter:nth-child(3) { animation-delay: 0.3s; }
+.logo-letter:nth-child(4) { animation-delay: 0.4s; }
+.logo-letter:nth-child(5) { animation-delay: 0.5s; }
+
+.spark {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: gold;
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Карточкалар үшін түйме стильдері */
+.buy-btn {
+    background: #111;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: opacity 0.2s;
+}
+
+.buy-btn:hover {
+    opacity: 0.9;
+}
+
+.buy-btn.small {
+    padding: 6px 10px;
+    font-size: 12px;
+}
+/* ... қазіргі код соңына ... */
+
+const thumbs = document.querySelectorAll('#thumbList img');
+thumbs.forEach(t=>{
+    t.addEventListener('click', ()=>{
+        const big = t.dataset.big || t.src;
+        document.querySelector('#mainPhoto img').src = big;
+    });
+});
+
+/* ========== ЛОГОТИП АНИМАЦИЯ КОДТАРЫ ========== */
+/* Мына кодты жоғарыдағы JavaScript соңына қосыңыз */
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Логотип тақырыбын анимациялау
+    const brandTitle = document.querySelector('.brand-title');
+    if (brandTitle && brandTitle.textContent === 'SOLEE') {
+        const text = brandTitle.textContent;
+        brandTitle.innerHTML = '';
+        
+        for (let i = 0; i < text.length; i++) {
+            const span = document.createElement('span');
+            span.className = 'logo-letter';
+            span.textContent = text[i];
+            span.style.cursor = 'pointer';
+            span.style.display = 'inline-block';
+            
+            // Әріпке басқанда
+            span.addEventListener('click', function() {
+                this.style.animation = 'none';
+                this.style.transform = 'translateY(-20px) scale(1.5)';
+                this.style.color = getRandomColor();
+                
+                // Жұлдызшалар
+                for (let j = 0; j < 8; j++) {
+                    createSpark(this);
+                }
+                
+                setTimeout(() => {
+                    this.style.animation = 'letterJump 1.5s infinite';
+                    this.style.transform = '';
+                    this.style.color = '';
+                }, 600);
+            });
+            
+            brandTitle.appendChild(span);
+        }
+    }
+    
+    // Логотип белгісін анимациялау
+    const logoMark = document.querySelector('.logo .mark');
+    if (logoMark) {
+        logoMark.addEventListener('click', function() {
+            // Секіру эффектісі
+            this.style.animation = 'none';
+            this.style.transform = 'scale(1.3) rotate(180deg)';
+            this.style.background = 'linear-gradient(135deg, #ff6b6b, #4ecdc4)';
+            
+            // Көптеген жұлдызшалар
+            for (let i = 0; i < 20; i++) {
+                createSpark(this);
+            }
+            
+            setTimeout(() => {
+                this.style.animation = 'pulse 2s infinite, rotate 15s infinite linear';
+                this.style.transform = '';
+                setTimeout(() => {
+                    this.style.background = 'linear-gradient(135deg,#111,#333)';
+                }, 1000);
+            }, 500);
+        });
+        
+        // Әр 10 секунд сайын автоматты секіру
+        setInterval(() => {
+            if (Math.random() > 0.7) {
+                logoMark.style.animation = 'none';
+                logoMark.style.transform = 'scale(1.2)';
+                setTimeout(() => {
+                    logoMark.style.animation = 'pulse 2s infinite, rotate 15s infinite linear';
+                    logoMark.style.transform = '';
+                    createSpark(logoMark);
+                }, 300);
+            }
+        }, 10000);
+    }
+    
+    // Жұлдызшалар жасау функциясы
+    function createSpark(element) {
+        const spark = document.createElement('div');
+        spark.className = 'spark';
+        
+        const rect = element.getBoundingClientRect();
+        const x = Math.random() * rect.width;
+        const y = Math.random() * rect.height;
+        
+        spark.style.left = x + 'px';
+        spark.style.top = y + 'px';
+        
+        element.appendChild(spark);
+        
+        // Анимация
+        setTimeout(() => {
+            spark.style.opacity = '1';
+            spark.style.transform = `translate(${Math.random() * 40 - 20}px, ${Math.random() * 40 - 20}px) scale(2)`;
+        }, 10);
+        
+        // Жою
+        setTimeout(() => {
+            spark.style.opacity = '0';
+            spark.style.transform = 'scale(0)';
+            setTimeout(() => {
+                if (spark.parentNode) {
+                    spark.parentNode.removeChild(spark);
+                }
+            }, 500);
+        }, 800);
+    }
+    
+    // Кездейсоқ түс алу функциясы
+    function getRandomColor() {
+        const colors = ['#FF6B6B', '#4ECDC4', '#FFD166', '#06D6A0', '#118AB2', '#EF476F', '#9B5DE5', '#00BBF9'];
+        return colors[Math.floor(Math.random() * colors.length)];
+    }
+    
+    // Сайт ашылғанда әсерлі кіріп келу
+    setTimeout(() => {
+        const logo = document.querySelector('.logo');
+        if (logo) {
+            logo.style.opacity = '0';
+            logo.style.transform = 'translateY(-30px) scale(0.8)';
+            logo.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            
+            setTimeout(() => {
+                logo.style.opacity = '1';
+                logo.style.transform = 'translateY(0) scale(1)';
+                
+                // Бірнеше жұлдызшалар
+                for (let i = 0; i < 10; i++) {
+                    setTimeout(() => {
+                        if (logoMark) createSpark(logoMark);
+                    }, i * 100);
+                }
+            }, 300);
+        }
+    }, 500);
+});
+
+</style>
+</head>
+<body>
+
+
+<div class="topbar">
+  <div class="wrap brand-row">
+    <div class="logo">
+      <div class="mark">S</div>
+      <div>
+        <div class="brand-title">SOLEE</div>
+        <div class="muted" style="font-size:13px">Стиль и комфорт в каждой паре</div>
+      </div>
+    </div>
+
+    <div style="flex:1" class="search">
+      <input placeholder="Поиск по модели, артикулу, категории..." id="searchInput">
+    </div>
+
+    <div class="menu">
+      <a href="#home">Главная</a>
+      <a href="#catalog">Каталог</a>
+      <a href="#table">Цены</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#map">Карта</a>
+      <a href="#contact">Контакты</a>
+    </div>
+  </div>
+</div>
+
+
+<section class="hero">
+  <div class="wrap hero-wrap" id="home">
+    <div class="left">
+      <div class="big-media">
+        <div class="thumbs" id="thumbList">
+         
+          <img src="https://i.pinimg.com/736x/ab/27/fc/ab27fc663d14e42dd108e27907f53c11.jpg" alt="t1" data-big="https://i.pinimg.com/1200x/31/e7/17/31e717f2ae138b3f8dd53181503dda4d.jpg">
+          <img src="https://i.pinimg.com/1200x/94/e8/7b/94e87b006e46fae31feaf4839b8f4e3e.jpg" alt="t2" data-big="https://i.pinimg.com/1200x/94/e8/7b/94e87b006e46fae31feaf4839b8f4e3e.jpg">
+          <img src="https://i.pinimg.com/1200x/48/da/f3/48daf3b9af0a089ae2b7e6b3236651d1.jpg" alt="t3" data-big="https://i.pinimg.com/1200x/48/da/f3/48daf3b9af0a089ae2b7e6b3236651d1.jpg">
+        </div>
+
+        <div style="flex:1">
+          <div class="main-photo" id="mainPhoto">
+            <img src="https://i.pinimg.com/736x/54/55/34/545534bb3e022a8305c9e41d96499f36.jpg" alt="Главная пара">
+          </div>
+        </div>
+      </div>
+
+      <div class="product-info">
+        <h1 id="heroTitle">Air Inspired — RunPro</h1>
+        <div class="muted">Кроссовки • Мужские • Универсальные</div>
+
+        <div class="price-row">
+          <div class="price" id="heroPrice">50 000 ₸</div>
+          <div class="rating">
+            <span class="star">★★★★★</span>
+            <span class="muted">(115)</span>
+          </div>
+        </div>
+
+        <div class="options">
+          <div style="min-width:120px">
+            <select class="select" id="sizeSelect">
+              <option>Размер</option>
+              <option>38</option><option>39</option><option>40</option><option>41</option><option>42</option>
+            </select>
+          </div>
+          <div style="min-width:120px">
+            <select class="qty" id="qtySelect">
+              <option>1</option><option>2</option><option>3</option>
+            </select>
+          </div>
+          <div style="margin-left:auto">
+            <button class="buy" id="openDetailBtn">Смотреть товар</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="right">
+     
+      <div style="background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--shadow)">
+        <h3 style="margin-top:0">Преимущества SOLEE</h3>
+        <ul class="muted" style="padding-left:18px">
+          <li>Натуральные и технологичные материалы</li>
+          <li>Комфортная амортизация</li>
+          <li>Гарантия качества и проверка каждой пары</li>
+        </ul>
+        <div style="margin-top:12px">
+          <strong>Быстрая доставка</strong>
+          <div class="muted" style="font-size:13px">Самовывоз и курьер по Казахстану</div>
+        </div>
+      </div>
+
+      
+      <div class="product-frame" style="margin-top:16px;">
+        <iframe class="detail-frame" id="productFrame" srcdoc="
+          <!doctype html>
+          <html>
+          <head>
+            <meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+            <style>
+              body{font-family:system-ui,Arial;margin:0;background:#f5f6f7;color:#111}
+              .wrap{max-width:1100px;margin:30px auto;background:#fff;padding:24px;border-radius:10px}
+              .layout{display:flex;gap:20px;align-items:flex-start}
+              .left{flex:1}
+              .main{width:460px;height:420px;border-radius:10px;overflow:hidden;background:#eee}
+              .main img{width:100%;height:100%;object-fit:cover}
+              .right{flex:1}
+              h1{margin:0 0 8px;font-size:26px}
+              .price{font-size:24px;font-weight:700;margin-top:10px}
+              .desc{color:#666;margin-top:14px;line-height:1.5}
+              .reviews{margin-top:20px}
+              .rev{background:#f8f9fa;padding:12px;border-radius:8px;margin-bottom:8px}
+            </style>
+          </head>
+          <body>
+           <div class='wrap'>
+             <div class='layout'>
+               <div class='left'>
+                 <div class='main'><img src='https://i.pinimg.com/1200x/6f/12/b4/6f12b4fe49d077e258e6d6bffc3c96ba.jpg' id='bigImg'></div>
+               </div>
+               <div class='right'>
+                 <h1 id='pTitle'>Название товара</h1>
+                 <div class='price' id='pPrice'>50 000 ₸</div>
+                 <div class='muted' style='margin-top:8px'>Артикул: SOLEE-001 • 5 звезд</div>
+                 <p class='desc' id='pDesc'>Краткое описание товара. Легкие, дышащие материалы. Подходят для города и спорта.</p>
+                 <div style='margin-top:14px'>
+                   <label>Размер</label>
+                   <select style='width:100%;padding:10px;border-radius:8px;margin-top:8px'>
+                     <option>38</option><option>39</option><option>40</option><option>41</option><option>42</option>
+                   </select>
+                   <button style='margin-top:12px;padding:12px;width:100%;background:#111;color:#fff;border:none;border-radius:8px'>Добавить в корзину</button>
+                 </div>
+               </div>
+             </div>
+
+             <div style='margin-top:20px'>
+               <h3>Описание</h3>
+               <p id='pLong' style='color:#444;line-height:1.6'>Полное описание товара — материалы, уход, особенности подошвы и т.д.</p>
+             </div>
+
+             <div class='reviews'>
+               <h3>Отзывы (3)</h3>
+               <div class='rev'><strong>Jhon</strong> — Отличные кроссовки, удобные и лёгкие.</div>
+               <div class='rev'><strong>William</strong> — Классический дизайн, подошва мягкая.</div>
+               <div class='rev'><strong>Mich</strong> — Рекомендую, беру вторые такие.</div>
+             </div>
+           </div>
+
+           <script>
+             /* Этот скрипт будет заменён и управляться из главного окна через postMessage если нужно */
+           <\/script>
+          </body>
+          </html>
+        "></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section wrap" id="catalog">
+  <h2>Каталог</h2>
+
+  <div class="grid" id="catalogGrid">
+    
+    <div class="card" data-id="1" data-title="RunPro" data-price="50000" data-img="https://i.pinimg.com/1200x/bf/1c/8a/bf1c8a327bb7d596581abb82f6b02d28.jpg">
+      <div class="img"><img src="https://i.pinimg.com/1200x/25/33/fb/2533fb3a401a922523ce3ba805e217a4.jpg" alt=""></div>
+      <h3>RunPro</h3>
+      <div class="p-meta"><div><span class="star">★★★★★</span></div><div><strong>50 000 ₸</strong></div></div>
+      <div style="margin-top:10px;display:flex;gap:8px">
+        <button class="buy-btn small" onclick="openProductCard(this)">Смотреть</button>
+        <button class="buy-btn small" onclick="addToCart(this)">Купить</button>
+      </div>
+    </div>
+
+    
+    <div class="card" data-id="2" data-title="StreetFlex" data-price="59000" data-img="https://i.pinimg.com/736x/65/40/b4/6540b4d1a573ffb37a43518f01b7b0ef.jpg">
+      <div class="img"><img src="https://i.pinimg.com/736x/97/5c/25/975c2535e9294533821a803970a69ffe.jpg" alt=""></div>
+      <h3>StreetFlex</h3>
+      <div class="p-meta"><div><span class="star">★★★★★</span></div><div><strong>59 000 ₸</strong></div></div>
+      <div style="margin-top:10px;display:flex;gap:8px">
+        <button class="buy-btn small" onclick="openProductCard(this)">Смотреть</button>
+        <button class="buy-btn small" onclick="addToCart(this)">Купить</button>
+      </div>
+    </div>
+
+    
+    <div class="card" data-id="3" data-title="UrbanAir" data-price="65000" data-img="https://i.pinimg.com/1200x/62/39/e2/6239e21d0c9dd25318e8afbba3db51a1.jpg">
+      <div class="img"><img src="https://i.pinimg.com/736x/31/11/b9/3111b9755191bc498ee26ee52367d20f.jpg" alt=""></div>
+      <h3>UrbanAir</h3>
+      <div class="p-meta"><div><span class="star">★★★★★</span></div><div><strong>65 000 ₸</strong></div></div>
+      <div style="margin-top:10px;display:flex;gap:8px">
+        <button class="buy-btn small" onclick="openProductCard(this)">Смотреть</button>
+        <button class="buy-btn small" onclick="addToCart(this)">Купить</button>
+      </div>
+    </div>
+
+   
+    <div class="card" data-id="4" data-title="LightStep" data-price="70000" data-img="https://i.pinimg.com/736x/72/d8/9c/72d89cff16c8176bdeaadade5c6856df.jpg">
+      <div class="img"><img src="https://i.pinimg.com/736x/9b/e1/67/9be1671159a7ae1325a08f4f599b68bb.jpg" alt=""></div>
+      <h3>LightStep</h3>
+      <div class="p-meta"><div><span class="star">★★★★☆</span></div><div><strong>70 000 ₸</strong></div></div>
+      <div style="margin-top:10px;display:flex;gap:8px">
+        <button class="buy-btn small" onclick="openProductCard(this)">Смотреть</button>
+        <button class="buy-btn small" onclick="addToCart(this)">Купить</button>
+      </div>
+    </div>
+
+    
+    <div class="card" data-id="5" data-title="PowerRun" data-price="72000" data-img="https://i.pinimg.com/1200x/d6/d8/bc/d6d8bce3f18ddc9784ea02d60994fc4d.jpg">
+      <div class="img"><img src="https://i.pinimg.com/736x/3b/80/0a/3b800a555e57fbad6023ede3afc4dad8.jpg" alt=""></div>
+      <h3>PowerRun</h3>
+      <div class="p-meta"><div><span class="star">★★★★★</span></div><div><strong>72 000 ₸</strong></div></div>
+      <div style="margin-top:10px;display:flex;gap:8px">
+        <button class="buy-btn small" onclick="openProductCard(this)">Смотреть</button>
+        <button class="buy-btn small" onclick="addToCart(this)">Купить</button>
+      </div>
+    </div>
+
+    
+    <div class="card" data-id="6" data-title="MoveAir" data-price="78000" data-img="https://i.pinimg.com/736x/fb/aa/8f/fbaa8f4b45ea57ac194aa461125d91bd.jpg">
+      <div class="img"><img src="https://i.pinimg.com/1200x/af/ea/04/afea040f161e4d6228594bc62d0e158e.jpg" alt=""></div>
+      <h3>MoveAir</h3>
+      <div class="p-meta"><div><span class="star">★★★★★</span></div><div><strong>78 000 ₸</strong></div></div>
+      <div style="margin-top:10px;display:flex;gap:8px">
+        <button class="buy-btn small" onclick="openProductCard(this)">Смотреть</button>
+        <button class="buy-btn small" onclick="addToCart(this)">Купить</button>
+      </div>
+    </div>
+
+    
+    <div class="card" data-id="7" data-title="WinterLine" data-price="80000" data-img="https://i.pinimg.com/1200x/56/d8/73/56d873354d6ef20e76d3cc0c6de19163.jpg">
+      <div class="img"><img src="https://i.pinimg.com/1200x/d2/39/3c/d2393c3c98f0b17639e1c5f0a90f5d38.jpg" alt=""></div>
+      <h3>WinterLine</h3>
+      <div class="p-meta"><div><span class="star">★★★★★</span></div><div><strong>80 000 ₸</strong></div></div>
+      <div style="margin-top:10px;display:flex;gap:8px">
+        <button class="buy-btn small" onclick="openProductCard(this)">Смотреть</button>
+        <button class="buy-btn small" onclick="addToCart(this)">Купить</button>
+      </div>
+    </div>
+
+    <div class="card" data-id="8" data-title="SnowQueen" data-price="85000" data-img="https://i.pinimg.com/1200x/84/2c/a6/842ca6cda05132ef4517a0bd1c5aabba.jpg">
+      <div class="img"><img src="https://i.pinimg.com/736x/76/9f/9a/769f9ae02f6141fa9f91ea0923d01076.jpg" alt=""></div>
+      <h3>SnowQueen</h3>
+      <div class="p-meta"><div><span class="star">★★★★★</span></div><div><strong>85 000 ₸</strong></div></div>
+      <div style="margin-top:10px;display:flex;gap:8px">
+        <button class="buy-btn small" onclick="openProductCard(this)">Смотреть</button>
+        <button class="buy-btn small" onclick="addToCart(this)">Купить</button>
+      </div>
+    </div>
+
+    <div class="card" data-id="9" data-title="ClassicWarm" data-price="90000" data-img="https://i.pinimg.com/736x/db/c0/14/dbc0143c574cd2510eb277c54682a34a.jpg">
+      <div class="img"><img src="https://i.pinimg.com/736x/e9/ca/98/e9ca98cd7814b621a8f03876a555d3a1.jpg" alt=""></div>
+      <h3>ClassicWarm</h3>
+      <div class="p-meta"><div><span class="star">★★★★☆</span></div><div><strong>90 000 ₸</strong></div></div>
+      <div style="margin-top:10px;display:flex;gap:8px">
+        <button class="buy-btn small" onclick="openProductCard(this)">Смотреть</button>
+        <button class="buy-btn small" onclick="addToCart(this)">Купить</button>
+      </div>
+    </div>
+
+    <div class="card" data-id="10" data-title="LuxFrost" data-price="95000" data-img="https://i.pinimg.com/736x/4e/54/10/4e54100389bff797931cf2795fb7d2b4.jpg">
+      <div class="img"><img src="https://i.pinimg.com/736x/c0/6c/ef/c06cefb705bf7c0e4ead7ac91985c0ef.jpg" alt=""></div>
+      <h3>LuxFrost</h3>
+      <div class="p-meta"><div><span class="star">★★★★★</span></div><div><strong>95 000 ₸</strong></div></div>
+      <div style="margin-top:10px;display:flex;gap:8px">
+        <button class="buy-btn small" onclick="openProductCard(this)">Смотреть</button>
+        <button class="buy-btn small" onclick="addToCart(this)">Купить</button>
+      </div>
+    </div>
+
+    <div class="card" data-id="11" data-title="SoftWalk" data-price="100000" data-img="https://i.pinimg.com/736x/24/d2/04/24d204e2b3baa9d79a952fdcb278c346.jpg">
+      <div class="img"><img src="https://i.pinimg.com/1200x/09/8d/ce/098dce31f5f2b74b597eff8e3a6fd214.jpg" alt=""></div>
+      <h3>SoftWalk</h3>
+      <div class="p-meta"><div><span class="star">★★★★★</span></div><div><strong>100 000 ₸</strong></div></div>
+      <div style="margin-top:10px;display:flex;gap:8px">
+        <button class="buy-btn small" onclick="openProductCard(this)">Смотреть</button>
+        <button class="buy-btn small" onclick="addToCart(this)">Купить</button>
+      </div>
+    </div>
+
+    
+    <div class="card" data-id="12" data-title="CityGrip" data-price="68000" data-img="https://i.pinimg.com/1200x/82/2e/3d/822e3d92b914af260f59f7001947a01c.jpg">
+      <div class="img"><img src="https://i.pinimg.com/736x/d0/8e/c4/d08ec49bfc1be3957c20872674dd7944.jpg" alt=""></div>
+      <h3>CityGrip</h3>
+      <div class="p-meta"><div><span class="star">★★★★☆</span></div><div><strong>68 000 ₸</strong></div></div>
+      <div style="margin-top:10px;display:flex;gap:8px">
+        <button class="buy-btn small" onclick="openProductCard(this)">Смотреть</button>
+        <button class="buy-btn small" onclick="addToCart(this)">Купить</button>
+      </div>
+    </div>
+
+    <div class="card" data-id="13" data-title="NeoStyle" data-price="74000" data-img="https://i.pinimg.com/1200x/42/80/07/4280079841c7a3cff40d7315803c56e4.jpg">
+      <div class="img"><img src="https://i.pinimg.com/736x/30/ab/61/30ab61835cc0ad7fb5bf5baa73a69078.jpg" alt=""></div>
+      <h3>NeoStyle</h3>
+      <div class="p-meta"><div><span class="star">★★★★★</span></div><div><strong>74 000 ₸</strong></div></div>
+      <div style="margin-top:10px;display:flex;gap:8px">
+        <button class="buy-btn small" onclick="openProductCard(this)">Смотреть</button>
+        <button class="buy-btn small" onclick="addToCart(this)">Купить</button>
+      </div>
+    </div>
+
+    <div class="card" data-id="14" data-title="GentleStep" data-price="88000" data-img="https://i.pinimg.com/1200x/20/91/53/20915300a6e54bb6ffbc23d727305a2f.jpg">
+      <div class="img"><img src="https://i.pinimg.com/1200x/4c/01/56/4c01564b2bb728c2d34873b3cf317f48.jpg" alt=""></div>
+      <h3>GentleStep</h3>
+      <div class="p-meta"><div><span class="star">★★★★★</span></div><div><strong>88 000 ₸</strong></div></div>
+      <div style="margin-top:10px;display:flex;gap:8px">
+        <button class="buy-btn small" onclick="openProductCard(this)">Смотреть</button>
+        <button class="buy-btn small" onclick="addToCart(this)">Купить</button>
+      </div>
+    </div>
+
+    <div class="card" data-id="15" data-title="EcoWalk" data-price="92000" data-img="https://i.pinimg.com/1200x/b4/15/69/b415696cb215716b3ffab57e0e45371f.jpg">
+      <div class="img"><img src="https://i.pinimg.com/1200x/f3/c1/e3/f3c1e357e6ab2cd39ea1c7a47be8f1c5.jpg" alt=""></div>
+      <h3>EcoWalk</h3>
+      <div class="p-meta"><div><span class="star">★★★★★</span></div><div><strong>92 000 ₸</strong></div></div>
+      <div style="margin-top:10px;display:flex;gap:8px">
+        <button class="buy-btn small" onclick="openProductCard(this)">Смотреть</button>
+        <button class="buy-btn small" onclick="addToCart(this)">Купить</button>
+      </div>
+    </div>
+
+    <div class="card" data-id="16" data-title="EliteForm" data-price="120000" data-img="https://i.pinimg.com/736x/28/06/a2/2806a2ef459c3def31cc3b8d3d1d3e87.jpg">
+      <div class="img"><img src="https://i.pinimg.com/736x/99/21/76/992176e775eb7b233eec0de1ded5e633.jpg" alt=""></div>
+      <h3>EliteForm</h3>
+      <div class="p-meta"><div><span class="star">★★★★★</span></div><div><strong>120 000 ₸</strong></div></div>
+      <div style="margin-top:10px;display:flex;gap:8px">
+        <button class="buy-btn small" onclick="openProductCard(this)">Смотреть</button>
+        <button class="buy-btn small" onclick="addToCart(this)">Купить</button>
+      </div>
+    </div>
+
+    <div class="card" data-id="17" data-title="TrailMax" data-price="76000" data-img="https://i.pinimg.com/736x/fd/9b/c8/fd9bc89b6fd22516bcae3aa306fd2c96.jpg">
+      <div class="img"><img src="https://i.pinimg.com/736x/0c/dd/01/0cdd018984694bb8f9b6e515d358daff.jpg" alt=""></div>
+      <h3>TrailMax</h3>
+      <div class="p-meta"><div><span class="star">★★★★☆</span></div><div><strong>76 000 ₸</strong></div></div>
+      <div style="margin-top:10px;display:flex;gap:8px">
+        <button class="buy-btn small" onclick="openProductCard(this)">Смотреть</button>
+        <button class="buy-btn small" onclick="addToCart(this)">Купить</button>
+      </div>
+    </div>
+
+    <div class="card" data-id="18" data-title="FlexRun" data-price="63000" data-img="https://i.pinimg.com/736x/7f/9e/50/7f9e50484753cda6837c1003db70dd31.jpg">
+      <div class="img"><img src="https://i.pinimg.com/1200x/a7/10/91/a71091edab4b95a3dd61b7929ab65b36.jpg" alt=""></div>
+      <h3>FlexRun</h3>
+      <div class="p-meta"><div><span class="star">★★★★☆</span></div><div><strong>63 000 ₸</strong></div></div>
+      <div style="margin-top:10px;display:flex;gap:8px">
+        <button class="buy-btn small" onclick="openProductCard(this)">Смотреть</button>
+        <button class="buy-btn small" onclick="addToCart(this)">Купить</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section wrap" id="table">
+  <h2>Таблица цен</h2>
+  <div class="table-wrap">
+    <table border="1" cellpadding="8" cellspacing="0">
+      <thead>
+        <tr>
+          <th>№</th>
+          <th>Модель</th>
+          <th>Тип</th>
+          <th>Цена (₸)</th>
+        </tr>
+      </thead>
+      <tbody id="priceTableBody">
+        <tr>
+          <td>1</td>
+          <td>Stepwear</td>
+          <td>Sport</td>
+          <td>46 000</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Urban Classic</td>
+          <td>Casual</td>
+          <td>52 000</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Elegance Pro</td>
+          <td>Formal</td>
+          <td>61 000</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+
+
+<section class="section wrap" id="reviews">
+  <h2>Отзывы покупателей</h2>
+  <div class="reviews">
+    <div class="rev"><div class="who">Jhon</div><div class="muted">5 звезд</div><p>Отлично сидят на ноге, удобная амортизация.</p></div>
+    <div class="rev"><div class="who">William</div><div class="muted">5 звезд</div><p>Классический дизайн и отличное качество.</p></div>
+    <div class="rev"><div class="who">Micha</div><div class="muted">4 звезды</div><p>Немного жестковаты первые дни, потом отлично.</p></div>
+  </div>
+</section>
+
+
+<section class="section wrap" id="map">
+  <h2>Где нас найти</h2>
+  <div style="text-align:center;margin-top:12px">
+    
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2924.7749989087224!2d76.9451!3d43.238949!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38836ebc0e8b1a3f%3A0x8b2b1e7fbd986e56!2z0JDQstGC0L7RgdCw0L3QtNC10YHQutC40Lkg0LrQvtGA0L_Rg9C90YvQtSDQvNC10LTQvtGA0YHRgtC4!5e0!3m2!1sru!2skz!4v1699999999999"
+      width="90%" height="420" style="border:0;border-radius:10px" allowfullscreen="" loading="lazy"></iframe>
+  </div>
+</section>
+
+
+<section class="section wrap">
+  <h2>Видео</h2>
+  <div style="text-align:center; margin-top:12px;">
+    <iframe width="90%" height="420"
+      src="https://www.youtube.com/embed/uXlWYZ022zU"
+      title="YouTube video"
+      frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen>
+    </iframe>
+  </div>
+</section>
+
+
+<section class="section wrap" id="contact">
+  <h2>Свяжитесь с нами</h2>
+  <div class="form-wrap">
+    <form onsubmit="event.preventDefault(); alert('Спасибо! Мы получили ваше сообщение.');">
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <div style="flex:1;min-width:200px"><input placeholder="Ваше имя" required></div>
+        <div style="flex:1;min-width:200px"><input type="email" placeholder="Email" required></div>
+      </div>
+      <div style="margin-top:12px"><select required><option>Я хочу</option><option>Купить</option><option>Узнать наличие</option><option>Другое</option></select></div>
+      <div style="margin-top:12px"><textarea rows="5" placeholder="Сообщение"></textarea></div>
+      <div style="margin-top:12px;display:flex;gap:12px">
+        <button style="background:#111;color:#fff;padding:12px 18px;border-radius:10px;border:none">Отправить</button>
+        <button type="reset" style="padding:12px 18px;border-radius:10px">Очистить</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+
+<section class="section wrap" id="about">
+  <h2>Информация о нашей обуви</h2>
+  <p class="muted" style="max-width:900px">
+    SOLEE — бренд, фокусирующийся на сочетании современного дизайна и эргономики. Мы используем:
+  </p>
+  <ul class="muted" style="max-width:900px">
+    <li>Комбинацию натуральной кожи и дышащих синтетических тканей.</li>
+    <li>Анатомические стельки с памятью формы и улучшенной амортизацией.</li>
+    <li>Износостойкие подошвы с хорошим сцеплением для города и лёгкого офф-роуда.</li>
+    <li>Контроль качества на каждом этапе производства.</li>
+  </ul>
+
+  <p style="margin-top:12px;max-width:900px">
+    Цены в нашем магазине начинаются от 50 000 ₸. Мы предлагаем гарантию на материалы и бесплатно консультируем по выбору размера.
+  </p>
+</section>
+
+
+<footer>
+  <div class="wrap" style="text-align:center">
+    <div style="font-weight:700">SOLEE</div>
+    <div class="muted" style="margin-top:8px">Стиль, комфорт и качество</div>
+
+    <div class="social" style="margin-top:14px">
+      <a href="https://instagram.com/your_instagram_link" target="_blank">Instagram</a>
+      <a href="#" style="background:#1a1a1a">Facebook</a>
+      <a href="#" style="background:#1a1a1a">TikTok</a>
+    </div>
+
+    <div style="margin-top:14px;font-size:13px;color:#bbb">© 2025 SOLEE. Все права защищены.</div>
+  </div>
+</footer>
+
+
+<script>
+  
+  const searchInput = document.getElementById('searchInput');
+  const cards = Array.from(document.querySelectorAll('.card'));
+  searchInput.addEventListener('input', ()=>{
+    const q = searchInput.value.trim().toLowerCase();
+    cards.forEach(c=>{
+      const title = c.dataset.title.toLowerCase();
+      c.style.display = title.includes(q) ? '' : 'none';
+    });
+  });
+
+ 
+  function openProductCard(btn){
+    const card = btn.closest('.card');
+    if(!card) return;
+    const id = card.dataset.id;
+    const title = card.dataset.title;
+    const price = card.dataset.price;
+    const img = card.dataset.img || card.querySelector('img').src;
+
+    
+    const frame = document.getElementById('productFrame');
+
+    
+    const src = `
+      <!doctype html>
+      <html>
+      <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+        <style>
+          body{font-family:system-ui,Arial;margin:0;background:#f5f6f7;color:#111}
+          .wrap{max-width:1100px;margin:30px auto;background:#fff;padding:24px;border-radius:10px}
+          .layout{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+          .left{flex:1;min-width:320px}
+          .main{width:460px;height:420px;border-radius:10px;overflow:hidden;background:#eee}
+          .main img{width:100%;height:100%;object-fit:cover}
+          .right{flex:1;min-width:300px}
+          h1{margin:0 0 8px;font-size:26px}
+          .price{font-size:24px;font-weight:700;margin-top:10px}
+          .desc{color:#666;margin-top:14px;line-height:1.5}
+          .reviews{margin-top:20px}
+          .rev{background:#f8f9fa;padding:12px;border-radius:8px;margin-bottom:8px}
+          .muted{color:#666}
+          .btn{display:inline-block;padding:12px 16px;background:#111;color:#fff;border-radius:8px;text-decoration:none;margin-top:12px}
+        </style>
+      </head>
+      <body>
+       <div class="wrap">
+         <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+           <h1 id="pTitle">${escapeHtml(title)}</h1>
+           <div style="text-align:right"><div class="price">${formatPrice(price)} ₸</div><div class="muted">Артикул: SL-${id} • Рейтинг: ★★★★★</div></div>
+         </div>
+
+         <div class="layout">
+           <div class="left">
+             <div class="main"><img src="${img}" alt="${escapeHtml(title)}"></div>
+           </div>
+           <div class="right">
+             <div class="desc">Лёгкие и прочные кроссовки с улучшенной амортизацией и дышащей подкладкой. Отлично подходят для города и спорта.</div>
+             <div style="margin-top:12px">
+               <label>Размер</label>
+               <select style="width:100%;padding:10px;border-radius:8px;margin-top:8px">
+                 <option>38</option><option>39</option><option>40</option><option>41</option><option>42</option>
+               </select>
+               <div style="display:flex;gap:8px;margin-top:12px">
+                 <a class="btn" href="#">Добавить в корзину</a>
+                 <a class="btn" href="#">Купить в 1 клик</a>
+               </div>
+               <div style="margin-top:12px;color:#666;font-size:13px">Бесплатная доставка при заказе от 80 000 ₸</div>
+             </div>
+           </div>
+         </div>
+
+         <div style="margin-top:18px">
+           <h3>Подробное описание</h3>
+           <p id="pLong" class="muted">Материалы: натуральная кожа / текстиль. Подошва: износостойкий резиновый композит. Уход: протирать мягкой влажной тряпкой.</p>
+         </div>
+
+         <div class="reviews">
+           <h3>Отзывы</h3>
+           <div class="rev"><strong>Jhon</strong> — «Отличные кроссовки, удобные и лёгкие»</div>
+           <div class="rev"><strong>William</strong> — «Стильные, подошва мягкая»</div>
+           <div class="rev"><strong>Mich</strong> — «Рекомендую»</div>
+         </div>
+
+       </div>
+      </body></html>
+    `;
+
+    frame.srcdoc = src;
+
+    
+    frame.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+  
+  document.getElementById('openDetailBtn').addEventListener('click', ()=>{
+    
+    const title = document.getElementById('heroTitle').innerText;
+    const price = document.getElementById('heroPrice').innerText.replace(/\D/g,'');
+    const img = document.querySelector('#mainPhoto img').src;
+    
+    const fake = {dataset:{id:'0',title:title,price:price,img:img}};
+    
+    const frame = document.getElementById('productFrame');
+    const src = frame.srcdoc; 
+    frame.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  
+  function addToCart(btn){
+    const card = btn.closest('.card');
+    const title = card ? card.dataset.title : 'товар';
+    alert('Добавлено в корзину: ' + title);
+  }
+
+  
+  (function fillTable(){
+    const tbody = document.getElementById('priceTableBody');
+    const list = Array.from(document.querySelectorAll('.card'));
+    let html = '';
+    list.forEach((c, idx)=>{
+      const t = c.dataset.title || c.querySelector('h3').innerText;
+      const p = c.dataset.price || (c.querySelector('.p-meta strong') ? c.querySelector('.p-meta strong').innerText.replace(/\D/g,'') : '0');
+      const type = getTypeByIndex(idx+1);
+      html += <tr><td>${idx+1}</td><td>${escapeHtml(t)}</td><td>${type}</td><td>${formatPrice(p)} ₸</td></tr>;
+    });
+    tbody.innerHTML = html;
+  })();
+
+  function getTypeByIndex(i){
+    if(i<=6) return 'Кроссовки';
+    if(i<=11) return 'Сапоги';
+    return 'Ботинки';
+  }
+
+  
+  function formatPrice(n){
+    n = (''+n).replace(/\D/g,'');
+    return n.replace(/\B(?=(\d{3})+(?!\d))/g," ");
+  }
+  function escapeHtml(s){
+    return (''+s).replace(/[&<>"']/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; });
+  }
+
+  
+  const thumbs = document.querySelectorAll('#thumbList img');
+  thumbs.forEach(t=>{
+    t.addEventListener('click', ()=>{
+      const big = t.dataset.big || t.src;
+      document.querySelector('#mainPhoto img').src = big;
+    });
+  });
+
+</script>
+</body>
+</html>
